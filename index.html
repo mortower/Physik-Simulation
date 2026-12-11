@@ -3,49 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1220" />
+    <meta name="theme-color" content="#1a1a1a" />
     <title>Physik-Simulation</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='12' fill='%236bbf8f'/%3E%3Cg transform='translate(7 7)' fill='none' stroke='%23172b35' stroke-width='1.1'%3E%3Cellipse cx='12' cy='12' rx='9' ry='4.7'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='4.7' transform='rotate(60 12 12)'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='4.7' transform='rotate(120 12 12)'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23172b35' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
     <style>
       :root {
-        color-scheme: dark;
-        --bg: #0b1220;
-        --panel: #111c2e;
-        --panel-raised: #17243a;
-        --input-bg: #0b1423;
-        --line: #2a3a53;
-        --text: #e8eef8;
-        --muted: #9eacc2;
-        --accent: #55c2ff;
-        --accent-dark: #082438;
-        --danger: #ff9a9a;
-        --success: #8de0ad;
-        --chart-bg: #0a1321;
-        --chart-grid: #27374e;
-        --chart-axis: #8192a9;
-        --chart-label: #9eacc2;
-        --chart-text: #c6d1df;
-        --chart-error: #ff9a9a;
+        color-scheme: light;
+        --bg: #f5f4ef;
+        --panel: #fffefa;
+        --panel-raised: #e5eee7;
+        --input-bg: #fffefa;
+        --line: #dce2dd;
+        --text: #172b35;
+        --muted: #62727a;
+        --accent: #245c4b;
+        --accent-dark: #194538;
+        --accent-contrast: #fffefa;
+        --logo-ink: #fffefa;
+        --danger: #b42318;
+        --success: #245c4b;
+        --chart-bg: #fffefa;
+        --chart-grid: #e4e9e4;
+        --chart-axis: #708088;
+        --chart-label: #62727a;
+        --chart-text: #172b35;
+        --chart-error: #b42318;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
       :root[data-theme="light"] {
         color-scheme: light;
-        --bg: #edf2f7;
-        --panel: #fff;
-        --panel-raised: #e7edf4;
-        --input-bg: #fff;
-        --line: #c6d1df;
-        --text: #172335;
-        --muted: #596b80;
-        --accent: #087cad;
-        --accent-dark: #fff;
-        --danger: #a32020;
-        --success: #176b3a;
-        --chart-bg: #fff;
-        --chart-grid: #dce3eb;
-        --chart-axis: #526377;
-        --chart-label: #526377;
-        --chart-text: #26364a;
-        --chart-error: #a32020;
+        --bg: #f5f4ef;
+        --panel: #fffefa;
+        --panel-raised: #e5eee7;
+        --input-bg: #fffefa;
+        --line: #dce2dd;
+        --text: #172b35;
+        --muted: #62727a;
+        --accent: #245c4b;
+        --accent-dark: #194538;
+        --accent-contrast: #fffefa;
+        --logo-ink: #fffefa;
+        --danger: #b42318;
+        --success: #245c4b;
+        --chart-bg: #fffefa;
+        --chart-grid: #e4e9e4;
+        --chart-axis: #708088;
+        --chart-label: #62727a;
+        --chart-text: #172b35;
+        --chart-error: #b42318;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #1a1a1a;
+        --panel: #2d2d2d;
+        --panel-raised: #304b3d;
+        --input-bg: #242424;
+        --line: #555;
+        --text: #f0f0f0;
+        --muted: #b6b6b6;
+        --accent: #6bbf8f;
+        --accent-dark: #9bd6b2;
+        --accent-contrast: #172b35;
+        --logo-ink: #172b35;
+        --danger: #ff9d8b;
+        --success: #9bd6b2;
+        --chart-bg: #242424;
+        --chart-grid: #59615d;
+        --chart-axis: #b6b6b6;
+        --chart-label: #b6b6b6;
+        --chart-text: #f0f0f0;
+        --chart-error: #ff9d8b;
       }
 
       * { box-sizing: border-box; }
@@ -54,30 +83,76 @@
         margin: 0;
         background: var(--bg);
         color: var(--text);
-        font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        transition: background-color .3s, color .3s;
       }
-
-      :root[data-theme="light"] header { border-bottom-color: var(--line); }
-      :root[data-theme="light"] .button:hover { border-color: #9aabba; background: #d7e1eb; }
-      :root[data-theme="light"] .button-primary:hover { border-color: #006994; background: #006994; color: #fff; }
 
       button, input, textarea, select { font: inherit; }
       button, a, input, textarea, select { accent-color: var(--accent); }
       button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-        outline: 3px solid rgba(85, 194, 255, .6);
-        outline-offset: 2px;
+        outline: 3px solid #e27d4b;
+        outline-offset: 3px;
       }
 
       .container { width: min(1320px, calc(100% - 36px)); margin: 0 auto; }
-      header { border-bottom: 1px solid rgba(255,255,255,.08); }
-      nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-      .brand { color: var(--text); font-weight: 750; letter-spacing: .02em; text-decoration: none; }
-      .nav-tools { display: flex; align-items: center; gap: 24px; }
-      .theme-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; white-space: nowrap; }
-      .theme-control input { width: 42px; margin: 0; cursor: pointer; }
+      header { padding: 27px 0 15px; }
+      nav { min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 760;
+        letter-spacing: -.03em;
+        text-decoration: none;
+      }
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--logo-ink);
+      }
+      .brand-mark svg { width: 24px; height: 24px; }
+      .nav-tools { display: flex; align-items: center; gap: 18px; }
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 2px;
+        border: 2px solid var(--line);
+        border-radius: 20px;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font-size: .85rem;
+        font-weight: 500;
+        transition: all .3s;
+      }
+      .theme-toggle:hover { border-color: var(--accent); }
+      .theme-toggle span {
+        padding: 6px 12px;
+        border-radius: 16px;
+        color: var(--muted);
+        transition: all .3s;
+      }
+      .theme-toggle span.active {
+        background: var(--panel-raised);
+        color: var(--accent-dark);
+        font-weight: 600;
+      }
+      .theme-toggle:focus-visible {
+        outline: 3px solid #e27d4b;
+        outline-offset: 3px;
+      }
 
-      .workspace { display: grid; grid-template-columns: minmax(310px, .85fr) minmax(0, 1.6fr); gap: 20px; align-items: start; padding: 28px 0 46px; }
-      .panel { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+      .workspace { display: grid; grid-template-columns: minmax(310px, .85fr) minmax(0, 1.6fr); gap: 20px; align-items: start; padding: 0 0 75px; }
+      .panel { min-width: 0; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); box-shadow: 0 6px 20px rgb(23 43 53 / 3%); }
       .controls-panel { padding: 22px; }
       .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
       .panel-heading h2, .chart-heading h2 { margin: 0; font-size: 1.18rem; }
@@ -86,7 +161,7 @@
       .field > label, .field-label { display: block; margin-bottom: 7px; font-size: .9rem; font-weight: 700; }
       .program-label-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 7px; }
       .program-label-row label { margin: 0; font-size: .9rem; font-weight: 700; }
-      .program-formula { min-height: 280px; overflow: auto; padding: 16px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--input-bg); color: var(--text); }
+      .program-formula { min-height: 280px; overflow: auto; padding: 16px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--input-bg); color: var(--text); }
       .program-formula .formula-line { min-height: 1.4em; }
       .program-formula math { display: block; margin: 0; text-align: left; font-size: .9rem; }
       .program-formula .formula-empty-line { height: 1.4em; }
@@ -95,7 +170,7 @@
       textarea, input[type="number"], .start-value-field input, select {
         width: 100%;
         border: 1px solid var(--line);
-        border-radius: 8px;
+        border-radius: 9px;
         background: var(--input-bg);
         color: var(--text);
       }
@@ -117,15 +192,15 @@
         gap: 8px;
         padding: 8px 13px;
         border: 1px solid var(--line);
-        border-radius: 9px;
-        background: var(--panel-raised);
+        border-radius: 10px;
+        background: var(--panel);
         color: var(--text);
         font-weight: 700;
         cursor: pointer;
       }
-      .button:hover { border-color: #52708f; background: #1d304b; }
-      .button-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-dark); }
-      .button-primary:hover { background: #86d5ff; }
+      .button:hover { border-color: var(--accent); background: var(--panel-raised); }
+      .button-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-contrast); }
+      .button-primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--accent-contrast); }
       .button-small { min-height: 34px; padding: 5px 10px; font-size: .85rem; }
       .run-button { width: 100%; min-height: 46px; margin-top: 16px; font-size: 1rem; }
       .status { min-height: 24px; margin: 12px 0 0; color: var(--muted); font-size: .88rem; }
@@ -139,11 +214,11 @@
       .chart-heading p { margin: 4px 0 0; color: var(--muted); font-size: .86rem; }
       #chart-status { min-height: 0; margin-top: 4px; }
       .chart-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-      .chart-wrap { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--chart-bg); }
+      .chart-wrap { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--chart-bg); }
       canvas { display: block; width: 100%; height: 410px; }
       #chart-empty-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 24px; color: var(--chart-label); text-align: center; pointer-events: none; }
       #chart-empty-hint[hidden] { display: none; }
-      .chart-point-marker { position: absolute; z-index: 2; width: 14px; height: 14px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--marker-color); transform: translate(-50%, -50%); pointer-events: none; }
+      .chart-point-marker { position: absolute; z-index: 2; width: 14px; height: 14px; border: 3px solid var(--panel); border-radius: 50%; box-shadow: 0 0 0 2px var(--marker-color); transform: translate(-50%, -50%); pointer-events: none; }
       .chart-tooltip { position: absolute; z-index: 3; max-width: 230px; padding: 8px 10px; border: 1px solid var(--line); border-left: 4px solid var(--tooltip-color); border-radius: 7px; background: var(--panel); color: var(--text); box-shadow: 0 5px 18px rgba(0,0,0,.24); font: .78rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-line; pointer-events: none; }
       .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; min-height: 28px; padding: 4px 4px 2px; color: var(--muted); font-size: .85rem; }
       .legend-item { display: inline-flex; align-items: center; gap: 8px; }
@@ -153,13 +228,14 @@
       .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
       .table-toolbar h3 { margin: 0; font-size: .98rem; }
       .table-controls { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; }
-      .table-scroll { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 7px; }
+      .table-scroll { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; }
       .data-table { width: 100%; border-collapse: collapse; font: .8rem ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
       .data-table th, .data-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; }
       .data-table th { position: sticky; top: 0; background: var(--panel-raised); color: var(--text); }
       .data-table tr:last-child td { border-bottom: 0; }
       .chart-config { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(245px, .8fr); gap: 18px; margin-top: 22px; }
-      .config-block { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.02); }
+      .config-block { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); }
+      :root[data-theme="dark"] .config-block { background: #383838; }
       .config-block h3 { margin: 0 0 12px; font-size: .98rem; }
       .series-list { display: grid; gap: 9px; }
       .config-block[aria-labelledby="graphs-title"] { display: flex; flex-direction: column; }
@@ -189,11 +265,18 @@
       .print-summary, .print-identification { display: none; }
       footer { padding: 22px 0 26px; color: var(--muted); text-align: left; font-size: .82rem; }
       .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
-      .footer-section { padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
-      .footer-section summary { color: var(--text); font-weight: 700; cursor: pointer; }
-      .footer-section p { margin: 10px 0 0; overflow-wrap: anywhere; }
+      footer.container { border-top: 1px solid var(--line); padding-top: 27px; padding-bottom: 28px; }
+      .footer-section { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+      .footer-section summary {
+        color: var(--accent-dark);
+        cursor: pointer;
+        font-size: .86rem;
+        font-weight: 750;
+        line-height: 1.6;
+      }
+      .footer-section p { margin: 12px 0 2px; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
       footer a { color: var(--accent); }
-      .footer-license { margin: 14px 0 0; text-align: center; }
+      .footer-license { margin: 14px 0 0; color: var(--muted); font-size: .86rem; text-align: center; }
 
       @media (max-width: 980px) {
         .workspace { grid-template-columns: 1fr; }
@@ -233,7 +316,7 @@
         body { background: #fff !important; color: #000; font-size: 10pt; }
         header, .intro, .controls-panel, .chart-actions, .chart-config, .table-panel, .chart-tooltip, .chart-point-marker, footer, .footer-license { display: none !important; }
         .container { width: 100%; }
-        .workspace { display: block; padding: 0; }
+        .workspace { display: block; padding: 0 0 75px; }
         .chart-panel { border: 0; padding: 0; box-shadow: none; background: #fff !important; color: #000; }
         .chart-heading { margin: 0 0 8px; }
         .chart-heading h2 { color: #000; font-size: 16pt; }
@@ -268,14 +351,23 @@
     <header>
       <div class="container">
         <nav aria-label="Hauptnavigation">
-          <a class="brand" href="#start">Physik-Simulation</a>
+          <a class="brand" href="#start">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+                <ellipse cx="12" cy="12" rx="9" ry="4.7" />
+                <ellipse cx="12" cy="12" rx="9" ry="4.7" transform="rotate(60 12 12)" />
+                <ellipse cx="12" cy="12" rx="9" ry="4.7" transform="rotate(120 12 12)" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span>Physik-Simulation</span>
+          </a>
           <div class="nav-tools">
             <a class="button button-small" id="download-html-button" href="#download" aria-label="Simulation als eigenständige HTML-Datei herunterladen">Simulation herunterladen</a>
-            <label class="theme-control" for="theme-slider">
-              <span>Dark</span>
-              <input id="theme-slider" type="range" min="0" max="1" step="1" value="0" aria-label="Darstellung zwischen Darkmode und Normalmodus umschalten" />
-              <span>Normal</span>
-            </label>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln">
+              <span data-theme="light">☀️ Normal</span>
+              <span class="active" data-theme="dark">🌙 Dunkel</span>
+            </button>
           </div>
         </nav>
       </div>
@@ -1986,10 +2078,14 @@
         resetChartZoom();
         renderChart();
       });
-      $("#theme-slider").addEventListener("input", (event) => {
-        const theme = event.target.value === "1" ? "light" : "dark";
+      $("#theme-toggle").addEventListener("click", (event) => {
+        const selectedTheme = event.target.closest("span[data-theme]")?.dataset.theme;
+        const theme = selectedTheme ?? (document.documentElement.dataset.theme === "light" ? "dark" : "light");
         document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#edf2f7" : "#0b1220";
+        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f5f4ef" : "#1a1a1a";
+        $("#theme-toggle").querySelectorAll("span[data-theme]").forEach((span) => {
+          span.classList.toggle("active", span.dataset.theme === theme);
+        });
         renderChart();
       });
       programViewToggle.addEventListener("click", () => {
@@ -2068,7 +2164,7 @@
             const downloadableDocument = document.documentElement.cloneNode(true);
             downloadableDocument.querySelector("#download-html-button").remove();
             downloadableDocument.dataset.theme = "dark";
-            downloadableDocument.querySelector('meta[name="theme-color"]').setAttribute("content", "#0b1220");
+            downloadableDocument.querySelector('meta[name="theme-color"]').setAttribute("content", "#1a1a1a");
             const program = downloadableDocument.querySelector("#program");
             program.value = "";
             program.textContent = "";
@@ -2102,8 +2198,9 @@
             const referenceToggle = downloadableDocument.querySelector("#show-reference");
             referenceToggle.checked = false;
             referenceToggle.removeAttribute("checked");
-            downloadableDocument.querySelector("#theme-slider").value = "0";
-            downloadableDocument.querySelector("#theme-slider").setAttribute("value", "0");
+            downloadableDocument.querySelectorAll("#theme-toggle span[data-theme]").forEach((span) => {
+              span.classList.toggle("active", span.dataset.theme === "dark");
+            });
             downloadableDocument.querySelector("#table-panel").hidden = true;
             downloadableDocument.querySelector("#table-toggle").setAttribute("aria-expanded", "false");
             downloadableDocument.querySelector("#table-head").replaceChildren();
